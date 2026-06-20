@@ -18,6 +18,7 @@ func main(){
 	if err != nil {
 		// will handle the file does not exist etc error as well
 		fmt.Println(err)
+		return;
 		// fmt.Println(file) // nil
 	}
 	// defer = postpones the execution of this statement till the surrounding function returns - excellent to keep opening nad closing together
