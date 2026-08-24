@@ -1,42 +1,45 @@
-# Hex Inspector (`hex-view`)
+# Hex Inspector (`hex-view`) 🕵️‍♂️
 
-> *Mastering the underlying physics of computer science and backend engineering. Zero frameworks. Pure logic.*
+[![Go Version](https://img.shields.io/badge/Go-1.22+-00ADD8?style=for-the-badge&logo=go)](https://go.dev/)
+[![CLI Utility](https://img.shields.io/badge/CLI_Utility-Terminal-336699?style=for-the-badge&logo=gnu-bash)](#)
+[![License: MIT](https://img.shields.io/badge/License-MIT-green.svg?style=for-the-badge)](https://opensource.org/licenses/MIT)
 
 A terminal-native, zero-dependency command-line utility written in pure Go. This tool acts as a functional clone of the classic UNIX `xxd` command, allowing developers to inspect the raw binary byte stream of any file on disk. 
 
-It safely reads files of any size using controlled memory buffers and strictly formats the output into memory offsets, hex pairs, and terminal-safe ASCII representations.
+It safely reads files of any size using controlled memory buffers and strictly formats the output into memory offsets, hex pairs, and terminal-safe ASCII representations. Zero frameworks. Pure logic.
 
-## 🧠 Under the Hood (System Internals)
-This tool wasn't built to just print text; it was built to manipulate system memory directly. Core concepts implemented:
-* **OS Interfacing:** Manual file descriptor allocation and defer-based resource cleanup.
-* **Buffer Management:** Fixed-size 16-byte memory chunking to prevent RAM exhaustion on massive files.
-* **Pointer & Slice Operations:** Safe array slicing to prevent memory ghosts and out-of-bounds panics on the final EOF read.
-* **Hexadecimal Mathematics:** Dynamic padding calculation to prevent terminal UI collapse on uneven byte counts.
-* **ASCII Guardrails:** Pre-computation of decimal byte values to filter out unprintable control characters (like `0x00` Null or `0x07` Bell) that corrupt terminal emulators.
+## 🚀 The Tech Real: How it Works
 
-## ⚡ Installation (macOS & Linux)
+This tool wasn't built to just print text; it was engineered to manipulate system memory directly. Here's a look at the core architecture:
+
+- **OS Interfacing & Resource Management:** Manual file descriptor allocation and defer-based resource cleanup ensures strict memory safety at the kernel level.
+- **Buffer Management (OOM Prevention):** Implements fixed-size 16-byte memory chunking. This guarantees the application footprint remains completely flat and prevents RAM exhaustion even when parsing gigabyte-scale payloads.
+- **Pointer & Slice Operations:** Employs precision array slicing to prevent memory ghosts and out-of-bounds panics on the final EOF read, perfectly capping the byte map.
+- **Hexadecimal Mathematics:** Dynamic padding calculation mathematically offsets spaces to prevent terminal UI collapse on uneven byte counts, maintaining a flawless grid.
+- **ASCII Guardrails:** Pre-computes decimal byte values to filter out unprintable control characters (like `0x00` Null or `0x07` Bell) that inherently corrupt terminal emulator states.
+
+## ⚡ Tech Stack
+
+- **Backend System:** Pure `Go`. Built for raw machine-code compilation and zero-dependency execution.
+- **Standard Library Only:** Uses raw `os`, `io`, and `fmt` packages for direct byte manipulation without any bloatware.
+
+## 🛠️ Quick Start (macOS & Linux)
 
 Since this is a system-level tool compiled to raw machine code, you do not need the Go runtime to execute it once compiled.
 
-**1. Clone the repository**
 ```bash
-git clone [https://github.com/gummybearansh/hex-view.git](https://github.com/gummybearansh/hex-view.git)
+# Clone the repository
+git clone https://github.com/gummybearansh/hex-view.git
 cd hex-view
-```
 
-**2. Compile the binary**
-Compile the Go source code into an optimized executable for your specific CPU architecture:
-```bash
+# Compile the binary to native machine code
 go build -o hex-view main.go
-```
 
-**3. Install globally**
-Move the compiled binary into your system's `PATH` so it can be executed from any directory:
-```bash
+# Install globally to your PATH
 sudo mv hex-view /usr/local/bin/
 ```
 
-## 🛠️ Usage
+## 🎮 Interacting with the System
 
 Once installed, you can point the tool at any file format (text, binary, image, video).
 
@@ -52,6 +55,7 @@ $ hex-view sample.txt
 00000020: 7279 2e0a __ __ __ __ __ __ __ __ __ __  ry..
 ```
 
-## 👤 Author
-**Ansh Lachhwani**
-* Building uncompromising backend infrastructure.
+<br>
+<div align="center">
+  <img src="https://capsule-render.vercel.app/api?type=waving&color=timeGradient&height=120&section=footer&text=Built%20by%20Gummybearansh:%20Building%20uncompromising%20backend%20infrastructure&fontSize=24&fontAlignY=38&animation=fadeIn" width="100%"/>
+</div>
